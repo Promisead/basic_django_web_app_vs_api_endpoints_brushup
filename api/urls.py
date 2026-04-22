@@ -16,6 +16,7 @@ from rest_framework.routers import DefaultRouter
 
 from . import views
 
+# Using Viewsets requires the use of routers to automatically determine the URL conf for the viewset.
 router = DefaultRouter()
 router.register('employees', views.EmployeeViewSet, basename='employee')
 

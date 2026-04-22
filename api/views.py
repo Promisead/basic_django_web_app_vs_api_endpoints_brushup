@@ -114,7 +114,10 @@ def studentDetailView(request, pk):
 
 
 
-# Using Generic Views and Mixins on Class Based Views         ======> Mixins are used to provide the basic functionality for the views, such as listing, creating, retrieving, updating, and deleting objects. Generic views are built on top of mixins and provide a more convenient way to create views that handle common patterns.
+# Using Generic Views and Mixins on Class Based Views         
+# ======> Mixins are used to provide the basic functionality for the views, 
+# such as listing, creating, retrieving, updating, and deleting objects. 
+# Generic views are built on top of mixins and provide a more convenient way to create views that handle common patterns.
 
 """ class Employees(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
     queryset = Employee.objects.all()
@@ -139,7 +142,7 @@ class EmployeeDetails(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins
         return self.destroy(request, pk)
      """
 
-# Using Generic Views without Mixins on Class Based Views
+# Using Generic Views using Class Based Views without Mixins (You don't need to use get,post,put,delete methods as they are already provided by the generic views) 
 """ class Employees(generics.ListCreateAPIView):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
